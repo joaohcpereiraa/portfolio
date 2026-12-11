@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- The room's window at night, in flat colours: a dusk-blue pane split by
-       the frame, and the moon. -->
-  <rect width="64" height="64" rx="14" fill="#15122a"/>
-  <rect x="12" y="12" width="40" height="40" rx="4" fill="#433d7a"/>
-  <path d="M32 12v40" stroke="#15122a" stroke-width="3"/>
-  <circle cx="43" cy="24" r="6" fill="#f3eccd"/>
+  <!-- JP monogram: mint strokes on the site's near-black, drawn as paths so
+       it looks the same everywhere (no fonts in a favicon). -->
+  <rect width="64" height="64" rx="14" fill="#0d0c11"/>
+  <g fill="none" stroke="#b9f2c8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- J -->
+    <path d="M27 16v21a9 9 0 0 1-15 6.7"/>
+    <!-- P -->
+    <path d="M36 48V16h7.5a9 9 0 0 1 0 18H36"/>
+  </g>
 </svg>

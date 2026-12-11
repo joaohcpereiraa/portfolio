@@ -114,4 +114,7 @@ const Posters = () => (
   </group>
 );
 
+// Download while the landing page is open, so entering the room is quick.
+landingProjects.forEach((p) => p.image && useTexture.preload(p.image));
+
 export default Posters;

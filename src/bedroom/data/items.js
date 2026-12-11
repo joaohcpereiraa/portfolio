@@ -27,11 +27,12 @@ const ITEMS = [
   {
     id: "map",
     quiet: true,
-    label: "World map",
-    // World map with travel pins on the wall behind the visitor, right of the door.
-    spot: { position: [0.88, 1.6, 2.47], rotation: [0, Math.PI, 0] },
-    marker: [0.88, 2.1, 2.4],
-    view: { position: [0.88, 1.6, 1.4], target: [0.88, 1.6, 2.5] },
+    label: "Globe",
+    // Desk globe (countries visited + the route between them) on the top
+    // plank of the right-wall shelf, at the far end from Bit.
+    spot: { position: [2.37, 1.6, -1.2], rotation: [0, -Math.PI / 2, 0] },
+    marker: [2.3, 2.15, -1.2],
+    view: { position: [1.7, 1.95, -1.2], target: [2.37, 1.82, -1.2] },
   },
   {
     id: "computer",

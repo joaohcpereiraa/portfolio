@@ -1,10 +1,10 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Bloom, EffectComposer, Outline, Selection } from "@react-three/postprocessing";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { FileText } from "lucide-react";
 import useBootStore from "#shared/store/boot";
+import { leaveRoom } from "#shared/hooks/useRoomRoute";
 import useBedroomStore from "./store/useBedroomStore";
 import { HOME_VIEW } from "./data/items";
 import CameraRig from "./components/scene/CameraRig";
@@ -17,7 +17,7 @@ import HandheldScreen from "./components/ui/handheld/HandheldScreen";
 import ProjectCard from "./components/ui/cards/ProjectCard";
 import CvCard from "./components/ui/cards/CvCard";
 import TipBar from "./components/ui/TipBar";
-import Landing from "#landing/Landing";
+import GlobeView from "./components/ui/globe/GlobeView";
 
 // The landing experience: a first-person 3D bedroom at night. Every portfolio
 // section lives on an object in the room; the laptop leads to the desktop.
@@ -29,7 +29,6 @@ const Bedroom = () => {
   const hintSeen = useBedroomStore((s) => s.hintSeen);
   const close = useBedroomStore((s) => s.close);
   const cvPicked = useBedroomStore((s) => s.noteIndex !== null);
-  const [quickView, setQuickView] = useState(false);
 
   // Fresh room on every visit (e.g. after powering off from the desktop).
   useEffect(() => {
@@ -93,9 +92,9 @@ const Bedroom = () => {
         <p className="bedroom-hint">Drag to look around · click things that glow</p>
       )}
 
-      {phase === "landing" && (
-        <button type="button" className="bedroom-quick" onClick={() => setQuickView(true)}>
-          <FileText size={14} /> Quick view
+      {phase === "landing" && !focused && (
+        <button type="button" className="bedroom-back" onClick={leaveRoom}>
+          ← Back
         </button>
       )}
 
@@ -111,16 +110,12 @@ const Bedroom = () => {
       {focused === "experience" && phase === "landing" && <BadgeCard />}
       {focused === "tech" && phase === "landing" && <HandheldScreen onClose={close} />}
       {focused === "projects" && phase === "landing" && <ProjectCard />}
-
-      {quickView && phase === "landing" && <Landing onClose={() => setQuickView(false)} />}
+      {focused === "map" && phase === "landing" && <GlobeView onClose={close} />}
 
       <div className="bedroom-fade" />
 
       <div className="small-screen">
         <p>This experience is designed for desktop/tablet screens only.</p>
-        <button type="button" onClick={() => setQuickView(true)}>
-          See the quick view instead
-        </button>
       </div>
     </div>
   );

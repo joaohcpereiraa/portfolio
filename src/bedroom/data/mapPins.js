@@ -1,5 +1,5 @@
 // Generated from world-atlas countries-110m (Natural Earth, public domain):
-// pins sit at each country's centre on public/images/world-map.svg, as
+// pins sit at each country's centre on public/images/world-map.svg (u, v: from the old framed map; the room globe, data/travel.js, uses only name and home), as
 // fractions of the map's width (u) and height (v, from the top).
 export const MAP_ASPECT = 2.4000;
 
@@ -63,5 +63,17 @@ export const MAP_PINS = [
     home: false,
     u: 0.4766,
     v: 0.4008
+  },
+  {
+    name: "Austria",
+    home: false,
+    u: 0.5392,
+    v: 0.2826
+  },
+  {
+    name: "Czechia",
+    home: false,
+    u: 0.5425,
+    v: 0.2674
   }
 ];
