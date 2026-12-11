@@ -6,7 +6,7 @@ import Clickable from "./Clickable";
 import Laptop from "../items/Laptop";
 import Badges from "../items/Badges";
 import ShelfDecor from "../items/ShelfDecor";
-import WorldMap from "../items/WorldMap";
+import Globe from "../items/Globe";
 import Handheld from "../items/Handheld";
 import BedsideLamp from "../items/BedsideLamp";
 import DeskLamp from "../items/DeskLamp";
@@ -41,7 +41,7 @@ const Scene = () => (
 
     <Guide />
 
-    <Clickable id="map"><WorldMap /></Clickable>
+    <Clickable id="map"><Globe /></Clickable>
     <Clickable id="computer"><Laptop /></Clickable>
     <Clickable id="experience"><Badges /></Clickable>
     <Clickable id="tech"><Handheld /></Clickable>

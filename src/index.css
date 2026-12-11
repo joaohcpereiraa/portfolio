@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Georama:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=VT323&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Merriweather:wght@300;400;700&family=IBM+Plex+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Georama:ital,wght@0,100..900;1,100..900&family=Press+Start+2P&family=VT323&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap");
 
 @import "tailwindcss";
 
@@ -1522,20 +1522,79 @@ html.dark body {
     p {
       @apply text-sm text-center font-roboto text-gray-200;
     }
-
-    button {
-      @apply mx-auto mt-2 block rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-[#17132e];
-    }
   }
 
-  /* Quick view: the whole portfolio on one page */
-  .bedroom-quick {
+  /* Back to the landing page (shared/hooks/useRoomRoute.js leaveRoom) */
+  .bedroom-back {
     @apply fixed top-5 left-5 z-[35] flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs text-white/70 backdrop-blur-md transition hover:bg-white/10 hover:text-white;
+  }
+
+  /* The globe's trip, full screen over the room (components/ui/globe) */
+  .globe-view {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: radial-gradient(ellipse at 50% 70%, rgba(21, 19, 42, 0.92) 0%, rgba(13, 12, 17, 0.96) 70%);
+    backdrop-filter: blur(6px);
+    animation: globe-view-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .globe-view-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .globe-view-head {
+    position: absolute;
+    top: 7vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .globe-view-head p {
+    margin: 0 0 14px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #948fa3;
+  }
+
+  .globe-view-head h2 {
+    margin: 0;
+    font-family: Anton, sans-serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1;
+    color: #ece9f1;
+    transform: scaleY(1.3);
+  }
+
+  .globe-view-counter {
+    position: absolute;
+    left: clamp(20px, 6vw, 96px);
+    bottom: 40px;
+    margin: 0;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: #ffd8e4;
+    opacity: 0;
+    transition: opacity 0.3s;
   }
 }
 
 /* Keyframes must live at the top level — nesting them inside #bedroom makes
    the production minifier (Lightning CSS) drop the parent rule's declarations. */
+@keyframes globe-view-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @keyframes bedroom-hint-pulse {
   0%, 100% { opacity: 0.6; }
   50% { opacity: 1; }
@@ -1631,442 +1690,14 @@ html.dark body {
   }
 }
 
-/* ─── Quick view: the old landing page as a scrolling overlay ─────────── */
-#landing {
-  @apply fixed inset-0 z-[100] text-white select-none;
-  background-color: #06070d; /* scroll-driven; tweened per section in landing/hooks/useScrollEffects.js */
-
-  .landing-scroller {
-    @apply relative z-10 h-dvh w-dvw overflow-y-auto overflow-x-hidden;
-  }
-
-  /* Tiling, slowly drifting starfield (the dotted pattern). */
-  .landing-stars {
-    @apply fixed inset-0 z-0 pointer-events-none;
-    background-image:
-      radial-gradient(1.5px 1.5px at 40px 60px, #fff, transparent),
-      radial-gradient(1.5px 1.5px at 120px 30px, #fff, transparent),
-      radial-gradient(1px 1px at 80px 140px, rgba(255, 255, 255, 0.85), transparent),
-      radial-gradient(1px 1px at 160px 100px, rgba(255, 255, 255, 0.7), transparent),
-      radial-gradient(1.5px 1.5px at 30px 170px, #fff, transparent),
-      radial-gradient(1px 1px at 190px 50px, rgba(255, 255, 255, 0.6), transparent),
-      radial-gradient(1px 1px at 100px 190px, rgba(255, 255, 255, 0.7), transparent),
-      radial-gradient(1.5px 1.5px at 10px 110px, #fff, transparent);
-    background-size: 200px 200px;
-    background-repeat: repeat;
-    opacity: 0.4;
-    animation: stars-drift 90s linear infinite;
-  }
-
-  /* Technical HUD corner frame accents. */
-  .landing-frame {
-    @apply fixed w-8 h-8 lg:w-12 lg:h-12 z-[35] pointer-events-none border-white/25;
-  }
-  .landing-frame.tl { @apply top-4 left-4 border-t-2 border-l-2; }
-  .landing-frame.tr { @apply top-4 right-4 border-t-2 border-r-2; }
-  .landing-frame.bl { @apply bottom-4 left-4 border-b-2 border-l-2; }
-  .landing-frame.br { @apply bottom-4 right-4 border-b-2 border-r-2; }
-
-  /* Decorative ∞ rule above section titles. */
-  .landing-rule {
-    @apply flex items-center justify-center gap-3 mb-5;
-
-    .line { @apply h-px w-16 bg-white/25; }
-    .mark { @apply font-roboto text-xs text-white/50; }
-  }
-
-  /* Generic full-viewport info section (hero / skills / projects). */
-  .landing-section {
-    @apply relative w-full min-h-dvh flex-center py-24 px-6;
-  }
-
-  .landing-section-inner {
-    @apply w-full max-w-5xl mx-auto;
-  }
-
-  /* Hairline separators give a small, clear break between sections. */
-  .landing-journey,
-  .landing-skills,
-  .landing-projects {
-    @apply border-t border-white/8;
-  }
-
-  .landing-section-head {
-    @apply mb-12 text-center;
-  }
-
-  .landing-eyebrow {
-    @apply font-roboto text-[10px] uppercase tracking-[0.35em] text-blue-300/70;
-  }
-
-  .landing-section-title {
-    @apply mt-3 font-roboto font-bold uppercase text-3xl md:text-5xl tracking-[0.15em] text-white;
-  }
-
-  /* Skills — tech logos orbiting the section title. */
-  .skills-orbit {
-    --orbit-size: min(84vw, 34rem);
-    @apply relative mx-auto flex-center;
-    width: var(--orbit-size);
-    height: var(--orbit-size);
-  }
-
-  .orbit-guide {
-    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/10 pointer-events-none;
-
-    &.outer {
-      width: calc(var(--orbit-size) * 0.92);
-      height: calc(var(--orbit-size) * 0.92);
-    }
-
-    &.inner {
-      width: calc(var(--orbit-size) * 0.54);
-      height: calc(var(--orbit-size) * 0.54);
-    }
-  }
-
-  /* The ring spins while each icon counter-spins at the same speed so the
-     logos stay upright. The ring layer overlaps the whole orbit, so it must
-     not catch the pointer — only the icons themselves do. */
-  .orbit-ring {
-    --radius: calc(var(--orbit-size) * 0.46);
-    @apply absolute inset-0 pointer-events-none;
-    animation: orbit-spin 70s linear infinite;
-
-    .orbit-icon {
-      animation: orbit-spin-rev 70s linear infinite;
-    }
-  }
-
-  .orbit-item {
-    @apply absolute left-1/2 top-1/2;
-    transform: translate(-50%, -50%) rotate(var(--angle))
-      translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1));
-    /* Opacity-only pop-in (transform would clobber the placement above). */
-    animation: orbit-item-in 0.4s ease both;
-    animation-delay: calc(var(--i) * 60ms);
-  }
-
-  .orbit-icon {
-    @apply flex-center size-12 rounded-full bg-white/8 border border-white/15 backdrop-blur-sm cursor-pointer pointer-events-auto;
-    transition: scale 0.2s ease, border-color 0.2s ease;
-
-    &:hover {
-      scale: 1.25;
-      @apply border-white/40;
-    }
-
-    img {
-      @apply size-6 object-contain pointer-events-none;
-    }
-  }
-
-  /* Freeze the whole orbit while inspecting a logo. */
-  .skills-orbit:hover :is(.orbit-ring, .orbit-icon) {
-    animation-play-state: paused;
-  }
-
-  .orbit-center {
-    @apply relative z-10 w-72 col-center text-center pointer-events-none;
-
-    .landing-section-title {
-      @apply text-2xl md:text-3xl;
-    }
-  }
-
-  .orbit-hint {
-    @apply mt-3 text-[11px] text-gray-500;
-  }
-
-  /* Stack switcher below the orbit. */
-  .orbit-tabs {
-    @apply mt-8 flex flex-wrap items-center justify-center gap-2;
-  }
-
-  .orbit-tab {
-    @apply rounded-full px-4 py-1.5 text-xs font-semibold text-gray-300 bg-white/5 border border-white/15 cursor-pointer transition-colors hover:bg-white/10 hover:text-white;
-
-    &.active {
-      @apply bg-blue-400/15 border-blue-300/40 text-blue-100;
-    }
-  }
-
-  /* Detail card swapped into the middle while a logo is hovered. */
-  .orbit-detail {
-    @apply w-full col-center gap-1 rounded-2xl px-5 py-5 border border-white/10 bg-white/5 backdrop-blur-sm;
-    animation: orbit-detail-in 0.25s ease both;
-
-    img {
-      @apply size-9 object-contain mb-1.5;
-    }
-
-    h3 {
-      @apply text-base font-semibold text-white;
-    }
-
-    .orbit-detail-tag {
-      @apply font-roboto text-[10px] uppercase tracking-[0.25em] text-blue-300/70;
-    }
-
-    .orbit-detail-blurb {
-      @apply mt-1.5 text-xs text-gray-300 leading-relaxed;
-    }
-
-    .orbit-detail-used {
-      @apply mt-2 pt-2 border-t border-white/10 text-xs text-gray-400 leading-relaxed;
-    }
-  }
-
-  /* Journey — alternating career timeline around a central line. */
-  .timeline {
-    @apply relative max-w-4xl mx-auto;
-
-    &::before {
-      content: "";
-      @apply absolute top-0 bottom-0 w-px bg-white/15 left-4 md:left-1/2 md:-translate-x-1/2;
-    }
-  }
-
-  .timeline-entry {
-    @apply relative mb-10 last:mb-0 pl-12 md:pl-0 md:w-[calc(50%-2.5rem)];
-
-    .timeline-dot {
-      @apply absolute top-7 z-10 w-3 h-3 rounded-full bg-blue-300 left-4 -translate-x-1/2;
-      box-shadow: 0 0 14px rgba(147, 197, 253, 0.55);
-    }
-
-    /* Alternate sides on md+: odd cards left of the line, even cards right. */
-    &:nth-child(odd) .timeline-dot {
-      @apply md:left-auto md:-right-10 md:translate-x-1/2;
-    }
-
-    &:nth-child(even) {
-      @apply md:ml-auto;
-
-      .timeline-dot {
-        @apply md:-left-10 md:-translate-x-1/2;
-      }
-    }
-  }
-
-  .timeline-card {
-    @apply rounded-2xl p-5 border border-white/10 bg-white/5 backdrop-blur-sm transition-colors hover:bg-white/8 hover:border-white/20;
-
-    h3 {
-      @apply mt-2 text-base font-semibold text-white;
-    }
-
-    .timeline-meta {
-      @apply flex items-center justify-between gap-3;
-    }
-
-    .timeline-period {
-      @apply font-roboto text-[10px] uppercase tracking-[0.2em] text-blue-300/70;
-    }
-
-    .timeline-tag {
-      @apply text-[10px] rounded-full px-2 py-0.5 border;
-
-      &.work {
-        @apply bg-blue-400/10 text-blue-200 border-blue-300/25;
-      }
-
-      &.education {
-        @apply bg-purple-400/10 text-purple-200 border-purple-300/25;
-      }
-    }
-
-    .timeline-place {
-      @apply mt-0.5 text-xs text-gray-500;
-    }
-
-    .timeline-desc {
-      @apply mt-3 text-sm text-gray-400 leading-relaxed;
-    }
-  }
-
-  /* Projects — featured rows, screenshot/text alternating sides */
-  .projects-list {
-    @apply flex flex-col gap-14 md:gap-20;
-  }
-
-  .project-feature {
-    @apply grid items-center gap-8 md:grid-cols-2 md:gap-14;
-
-    /* Alternate sides: even rows show the visual on the right. */
-    &.flip .project-frame {
-      @apply md:order-last;
-    }
-  }
-
-  /* mac-style window chrome around the project visual. */
-  .project-frame {
-    @apply rounded-xl overflow-hidden border border-white/10 bg-white/5 backdrop-blur-sm shadow-2xl shadow-black/40 transition-colors hover:border-white/25;
-  }
-
-  .project-frame-bar {
-    @apply flex items-center gap-1.5 px-3.5 py-2.5 bg-white/8 border-b border-white/10;
-
-    span {
-      @apply size-2.5 rounded-full;
-
-      &:nth-child(1) {
-        background: #ff5f57;
-      }
-      &:nth-child(2) {
-        background: #febc2e;
-      }
-      &:nth-child(3) {
-        background: #28c840;
-      }
-    }
-
-    p {
-      @apply mx-auto -translate-x-4 text-[11px] tracking-wide text-gray-400;
-    }
-  }
-
-  .project-shot {
-    @apply w-full aspect-[16/10] object-cover object-top;
-  }
-
-  /* Fallback cover for projects without a screenshot. */
-  .project-cover {
-    @apply relative w-full aspect-[16/10] flex-center overflow-hidden;
-
-    &::before {
-      content: "";
-      @apply absolute inset-0;
-      background:
-        radial-gradient(
-          circle at 30% 20%,
-          rgb(255 255 255 / 0.25),
-          transparent 55%
-        ),
-        radial-gradient(circle at 80% 90%, rgb(0 0 0 / 0.35), transparent 60%);
-    }
-
-    .project-cover-initial {
-      @apply relative font-georama italic font-black text-white/25;
-      font-size: clamp(6rem, 12vw, 9rem);
-      line-height: 1;
-    }
-
-    .project-cover-icons {
-      @apply absolute bottom-4 right-4 flex gap-2;
-
-      img {
-        @apply size-6 opacity-70 drop-shadow;
-      }
-    }
-  }
-
-  .project-info {
-    .project-tagline {
-      @apply text-xs uppercase tracking-[0.2em] text-blue-300/70;
-    }
-
-    h3 {
-      @apply mt-2 text-2xl md:text-3xl font-semibold text-white;
-    }
-
-    .project-desc {
-      @apply mt-4 text-sm md:text-base text-gray-400 leading-relaxed;
-    }
-
-    .project-stack {
-      @apply mt-5 flex flex-wrap gap-2;
-
-      li {
-        @apply flex items-center gap-1.5 text-xs rounded-full px-2.5 py-1 bg-white/8 text-gray-300 border border-white/10;
-
-        img {
-          @apply size-3.5 object-contain;
-        }
-      }
-    }
-
-    .project-link {
-      @apply mt-6 inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold bg-blue-500/15 border border-blue-300/30 text-blue-200 transition-colors hover:bg-blue-500/25 hover:text-white;
-    }
-  }
-
-  .hero-inner {
-    @apply relative z-20 col-center text-center px-6 max-w-3xl;
-  }
-
-  .hero-greeting {
-    @apply text-2xl font-georama font-light text-gray-300;
-  }
-
-  .hero-name {
-    @apply mt-2 leading-none text-white;
-  }
-
-  .hero-role {
-    @apply mt-4 text-xl font-roboto tracking-wide text-gray-200;
-  }
-
-  .hero-bio {
-    @apply mt-5 max-w-xl text-base text-gray-400 leading-relaxed;
-  }
-
-  /* Action row: quiet icon socials, then the two labeled CTAs. */
-  .hero-actions {
-    @apply mt-8 flex flex-wrap items-center justify-center gap-3 pointer-events-auto;
-  }
-
-  .hero-social {
-    @apply flex-center size-11 rounded-full border border-white/10 transition-transform hover:-translate-y-0.5 hover:scale-105;
-
-    img {
-      @apply size-5 object-contain;
-    }
-  }
-
-  .hero-actions-divider {
-    @apply hidden sm:block w-px h-6 bg-white/15;
-  }
-
-  /* Primary CTA: solid accent — the resume is the main recruiter action. */
-  .hero-resume {
-    @apply flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold text-white bg-blue-600 shadow-lg shadow-blue-500/25 transition hover:bg-blue-500 hover:-translate-y-0.5;
-  }
-
-  .hero-scroll-cue {
-    @apply mt-12 col-center gap-1 text-xs uppercase tracking-widest text-gray-400;
-  }
-
-
-  .landing-close {
-    @apply fixed top-6 right-6 z-[40] flex-center size-10 rounded-full border border-white/15 bg-white/5 text-white/70 backdrop-blur-md transition hover:bg-white/10 hover:text-white lg:top-8 lg:right-8;
-  }
-}
-
-/* Keyframes must live at the top level — nesting them inside #landing makes
-   the production minifier (Lightning CSS) drop the parent rule's declarations. */
-@keyframes stars-drift {
-  from { background-position: 0 0; }
-  to { background-position: 200px 400px; }
-}
-
-@keyframes orbit-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbit-spin-rev {
-  to { transform: rotate(-360deg); }
-}
-
-@keyframes orbit-detail-in {
-  from { opacity: 0; transform: translateY(6px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* Opacity only — the item's transform carries its position on the ring. */
-@keyframes orbit-item-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+/* ─── Curtain: black fade between the landing page and the room ────── */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #0d0c11;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ─── macOS boot screen ───────────────────────────────────────────── */

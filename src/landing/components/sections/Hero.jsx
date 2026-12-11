@@ -1,62 +1,30 @@
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { ChevronDown, FileDown } from "lucide-react";
-import { profile, socials, cvUrl } from "#constants";
-import { renderText, setupTextHover } from "#shared/utils/textHover";
+import { profile } from "#constants";
+import { TAGLINE, emailHref, linkedInHref } from "../../data/content";
 
-const NAME_WEIGHTS = { min: 400, max: 900, default: 400 };
+// Full-viewport hero: drifting grid, the JP monogram behind the giant name,
+// the tagline and the two calls to action. The intro keyframes run while
+// #front has the `intro` class (see landing.css).
+const Hero = () => (
+  <section id="top" className="home-hero">
+    <div className="home-loadbar" aria-hidden="true" />
+    <span className="home-monogram" aria-hidden="true">
+      JP
+    </span>
 
-const Hero = () => {
-  const nameRef = useRef(null);
+    <div className="home-hero-content">
+      <h1 className="home-bigname">{profile.name}</h1>
+      <p className="home-lede">{TAGLINE}</p>
 
-  useGSAP(() => setupTextHover(nameRef.current, NAME_WEIGHTS), []);
-
-  return (
-    <div className="hero-inner">
-      <p className="hero-greeting">Hey, I&apos;m</p>
-
-      <h1 ref={nameRef} className="hero-name">
-        {renderText(profile.name, "text-7xl md:text-8xl italic font-georama", 400)}
-      </h1>
-
-      <p className="hero-role">{profile.role}</p>
-      <p className="hero-bio">{profile.bio}</p>
-
-      <div className="hero-actions">
-        {socials.map((s) => (
-          <a
-            key={s.id}
-            className="hero-social"
-            href={s.link}
-            target="_blank"
-            rel="noreferrer"
-            title={s.text}
-            aria-label={s.text}
-            style={{ backgroundColor: s.bg }}
-          >
-            <img src={s.icon} alt={s.text} />
-          </a>
-        ))}
-
-        <span className="hero-actions-divider" />
-
-        <a
-          className="hero-resume"
-          href={cvUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FileDown size={18} />
-          <span>Resume</span>
+      <div className="home-hero-actions">
+        <a className="home-btn primary" href={emailHref}>
+          Get in touch →
+        </a>
+        <a className="home-btn ghost" href={linkedInHref} target="_blank" rel="noreferrer">
+          Connect on LinkedIn ↗
         </a>
       </div>
-
-      <div className="hero-scroll-cue">
-        <span>Scroll</span>
-        <ChevronDown className="animate-bounce" size={22} />
-      </div>
     </div>
-  );
-};
+  </section>
+);
 
 export default Hero;

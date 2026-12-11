@@ -123,11 +123,7 @@ const blogPosts = [
 const techStack = [
   {
     category: "Frontend",
-    items: ["React.js", "Next.js", "Angular", "Vite"],
-  },
-  {
-    category: "Mobile",
-    items: ["Flutter"],
+    items: ["React.js", "Next.js", "Angular"],
   },
   {
     category: "Styling",
@@ -135,21 +131,15 @@ const techStack = [
   },
   {
     category: "Backend",
-    items: [
-      "Node.js",
-      "Express",
-      ".NET Core",
-      "Serverless Functions",
-      "Spring Boot",
-    ],
+    items: ["Node.js", "Express", ".NET Core", "Serverless Functions"],
   },
   {
     category: "Database",
-    items: ["MongoDB", "PostgreSQL", "MySQL", "SQL Server"],
+    items: ["MongoDB", "PostgreSQL"],
   },
   {
     category: "Dev Tools",
-    items: ["Git", "GitHub", "Docker", "Atlassian Environment"],
+    items: ["Git", "GitHub", "Docker"],
   },
   {
     category: "Cloud And Deployment",
@@ -314,7 +304,7 @@ const aboutCard = {
     { label: "studied", value: "BSc in Informatics Engineering, ISEP" },
   ],
   summary:
-    "I'm a full-stack developer from Porto. After graduating in Informatics Engineering at ISEP, I spent a year and a half at Its Possible Tech (Feb 2025 to Jul 2026) building products end-to-end with React, Next.js, Node.js and TypeScript, from AWS serverless infrastructure to payments and AI features. Now I'm looking for my next role.",
+    "I'm João, a full-stack developer from Porto. I studied Informatics Engineering at ISEP, then spent a year and a half at Its Possible Tech turning ideas into real products: the React and Next.js screens people actually use, the Node.js and TypeScript behind them, and the AWS setup that keeps it all running, with payments and AI features along the way. I like owning something from the first sketch to the day it ships, and now I'm looking for a team to keep doing that with.",
 };
 
 // `image` is a real screenshot; projects without one render a styled cover
@@ -333,6 +323,8 @@ const landingProjects = [
       { name: "Serverless" },
     ],
     image: "/images/condomind_image.png",
+    // Where the landing card crops the screenshot (CSS object-position).
+    imagePosition: "right top",
     accent: ["#2563eb", "#7c3aed"],
     link: "https://app.condomind.pt/",
     linkLabel: "Live",
